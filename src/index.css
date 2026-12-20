@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-mall-canvas: #F4F7FA;
+  --color-mall-surface: #FFFFFF;
+  --color-mall-subtle: #EAF1F8;
+  --color-mall-border: #D8E2EC;
+  --color-mall-ink: #0F2137;
+  --color-mall-muted: #526378;
+  --color-mall-blue: #0B5CAD;
+  --color-mall-blue-dark: #084482;
+  --color-mall-blue-tint: #E8F1FB;
+  --color-mall-route: #0B5CAD;
+  --color-mall-dest: #C2640A;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-mall-canvas);
+    color: var(--color-mall-ink);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+
+  button,
+  a,
+  select,
+  input {
+    outline-color: var(--color-mall-blue);
+  }
+}
+
+/* Subtle custom scrollbars for directory/route lists */
+.mall-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #CBD5E1 transparent;
+}
+
+.mall-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.mall-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.mall-scroll::-webkit-scrollbar-thumb {
+  background-color: #CBD5E1;
+  border-radius: 999px;
+}
+
+.mall-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: #94A3B8;
+}
+
+/* Hide scrollbars on horizontal touch filter strips */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Subtle route dash motion, disabled automatically under reduced motion */
+@keyframes routeFlow {
+  from {
+    stroke-dashoffset: 32;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.route-path-animated {
+  stroke-dasharray: 10 6;
+  animation: routeFlow 1.15s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .route-path-animated {
+    animation: none;
+    stroke-dasharray: none;
+  }
+}
